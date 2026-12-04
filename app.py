@@ -93,6 +93,8 @@ with tab4:
     base = metrics.loc[metrics.model == "Baseline (mean)", "rmse"].iloc[0]
     st.info(f"Best model: **{best.model}**. RMSE {best.rmse:.2f} vs baseline {base:.2f}, "
             f"R² = {best.r2:.3f}. Audio features explain only a small share of popularity.")
-    c1, c2 = st.columns(2)
+        c1, c2 = st.columns(2)
     c1.dataframe(metrics, use_container_width=True, hide_index=True)
-    c2.plotly_chart(px.bar(metrics, x="model", y="rmse", title="RMSE
+    rmse_title = "RMSE by Model (lower is better)"
+    c2.plotly_chart(px.bar(metrics, x="model", y="rmse", title=rmse_title),
+                    use_container_width=True)
